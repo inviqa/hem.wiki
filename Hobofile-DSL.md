@@ -264,4 +264,54 @@ end
 ```
 
 The above example will run `ls -l`, filter out lines starting with 'd' (i.e. directories) and reverse the line. While contrived, this example shows how you can easily implement both filtering and mangling.
+
+##### Error handling
+
+```ruby
+namespace :test do
+  task :test do
+    shell "ls -l /this/directory/probably/doesnt/exist"
+  end
+end
+```
+
+Running this command results in the following output:
+
+```
+> hobo test test
+
+  The following external command appears to have failed (exit status 2):
+    ls -l /this/directory/probably/doesnt/exist
+
+  The output of the command has been logged to /tmp/hobo_error.log
+```
+
+If you need to handle the command failure yourself, catch the `Hobo::ExternalCommandError`. It exposes the exit code, the command run and any output the command had. Please note that the `output` property of the exception is the file handle of the temporary log file used by hobo so you must use IO operations to read the contents.
+
 #### locate
+
+The `locate` command is to be used to locate a desired file in the current project repository. Internally it uses `git ls-files` which is very fast but will not show up files not in the git index. The method accepts a glob-like file pattern which it will look for. The method can only be used in conjunction with a block at present.
+
+The `locate` DSL method will automatically chdir to the directory containing the file. This will allow you to run the command 
+
+##### Example
+```ruby
+namespace :test do
+  task :test do
+    locate '*Vagrantfile' do |file, full_file|
+      puts "Pwd: #{Dir.pwd}"
+      puts "Full: #{full_file}"
+      puts "File: #{file}"
+    end
+  end
+end
+```
+
+The above command attempts to locate the "Vagrantfile" in the current project and displays the various paths as a result.
+
+```
+> hobo test test
+Pwd: /home/mike/inviqa/projects/redbull/tools/vagrant
+Full: tools/vagrant/Vagrantfile
+File: Vagrantfile
+```
