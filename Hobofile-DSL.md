@@ -1,0 +1,139 @@
+# Hobofile DSL
+
+Hobo has been designed to easily allow project specific task creation by providing a DSL to be used in a project level "Hobofile". All tasks provided by Hobo are written in this same DSL so the full power of it is exposed to project task automators.
+
+Since Hobo tasks are Rake tasks under the hood, all Rake DSL features are supported. In context, some may be more useful than others.
+
+## Rake DSL examples
+
+The most useful tools provided by the Rake DSL are the "desc", "namespace" and "task" methods. Here is an example of all three in use:
+
+```ruby
+desc 'A namespace example'
+namespace 'my-namespace' do
+
+  desc 'A task example'
+  task 'my-task' do
+    puts 'do things'
+  end
+
+  task 'my-task-without-description' do
+  end
+end
+```
+
+In this example, we define a namespace called 'my-namespace' with a description of 'A namespace example'. Hobo will use the namespace name to allow invocation from the command line and the description will be used in help text to describe the namespace.
+
+Executing a namespace using the Hobo CLI (e.g. `hobo my-namespace`) will list all visible subtasks. By default, namespaces and tasks that do not have descriptions are hidden. These can be shown by passing the "--all" flag as such: `hobo my-namespace --all`.
+
+In addition to the namespace, we have also defined a task called 'my-task' with a description of 'A task example'. This task can be invoked by executing `hobo my-namespace my-task`.
+
+## Hobo augmentations
+
+Hobo augments the basic Rake DSL in several ways. These enhancements are grouped in to "cli related", "task management related" and "utility".
+
+### CLI related augmentations
+#### long_desc
+'long_desc' allows task automators to provide additional help for namespaces or tasks. When help for a task is invoked with `hobo my-namespace my-task --help` the "long_desc" content will be prepended to the help output.
+
+##### Example
+```ruby
+namespace 'my-namespace' do
+  long_desc "This is a long description\n\nWeeeeeee!"
+  task 'my-task' do
+    puts 'stuff'
+  end
+end
+```
+
+When `hobo my-namespace my-task --help` is executed, the help output looks as follows:
+
+```
+> hobo my-namespace my-task --help
+
+This is a long description
+
+Weeeeeee!
+
+Usage:
+  hobo my-namespace my-task [options]
+
+Global options:
+      --debug                  Enable debugging
+      --ansi                   Enable / disable ansi output
+      --log-level=LOG-LEVEL    Set log level
+  -a, --all                    Show hidden commands
+  -h, --help                   Display help
+      --non-interactive        Run non-interactively. Defaults will be automatically used where possible.
+  -v, --version                Print version information
+```
+
+#### option
+'option' allows task automators to accept command line options to their rake tasks. The option parser in use is called slop (https://github.com/leejarvis/slop) and we are simply proxying to the "on" method on a slop instance. This means that all parameters valid for a slop option are valid for a Hobo option.
+
+##### Example
+```ruby
+namespace 'my-namespace' do
+  option '-t', '--test', 'Do some test things'
+  option '-a=', '--arg=', 'Some arg'
+  task 'my-task' do |task|
+    puts "Test: #{task.opts[:test].to_s}"
+    puts "Arg: #{task.opts[:arg]}"
+  end
+end
+```
+
+In this example, we define an option with both short '-t' and long '--test' options. This option does not accept arguments which means it will be presented to the task as a boolean flag. We also define the '-a' / '--arg' option which will accept an argument. This is indicated by the trailing '='.
+Both options are available in the `task.opts` hash by their long option name.
+
+Help for these options appears as so:
+
+```
+> hobo my-namespace my-task --help
+
+... SNIP ...
+
+Command options:
+  -t, --test                   Do some test things
+  -a, --arg=ARG                Some arg
+```
+
+Invoking the command:
+
+```
+> hobo my-namespace my-task -t --arg=test
+Test: true
+Arg: test
+```
+
+#### hidden
+The 'hidden' method simply tells Hobo that you wish to hide the following namespace or task even though it would normally be visible in help. This is useful for tasks for which you want to provide descriptions but are not generally useful.
+
+##### Example
+```ruby
+desc 'A namespace'
+hidden
+namespace 'my-namespace' do
+  desc 'A hidden task'
+  hidden
+  task 'my-hidden-task' do
+  end
+
+  desc 'A task'
+  task 'my-task' do
+  end
+end
+```
+
+When invoking `hobo --help` the 'my-namespace' namespace will not appear in the command list. Equally when invoking `hobo my-namespace --help` the 'my-hidden-task' task will not be visible. Visibility is overridden with the '--all' flag so `hobo my-namespace --help --all` would show both the 'my-hidden-task' and 'my-task'  tasks.
+
+### Task related
+
+#### replace
+#### before
+#### after
+
+### Utility
+
+#### shell
+#### locate
