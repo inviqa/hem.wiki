@@ -1,3 +1,20 @@
+**Table of Contents**
+
+- [Rake DSL examples](#rake-dsl-examples)
+	- [Invoking a rake task in code](#invoking-a-rake-task-in-code)
+- [Hobo augmentations](#hobo-augmentations)
+	- [CLI related augmentations](#cli-related-augmentations)
+		- [long_desc](#long_desc)
+		- [option](#option)
+		- [hidden](#hidden)
+	- [Task related](#task-related)
+		- [replace](#replace)
+		- [before](#before)
+		- [after](#after)
+	- [Utility](#utility)
+		- [shell](#shell)
+		- [locate](#locate)
+
 Hobo has been designed to easily allow project specific task creation by providing a DSL to be used in a project level "Hobofile". All tasks provided by Hobo are written in this same DSL so the full power of it is exposed to project task automators.
 
 Since Hobo tasks are Rake tasks under the hood, all Rake DSL features are supported. In context, some may be more useful than others.
