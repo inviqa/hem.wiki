@@ -26,6 +26,15 @@ Executing a namespace using the Hobo CLI (e.g. `hobo my-namespace`) will list al
 
 In addition to the namespace, we have also defined a task called 'my-task' with a description of 'A task example'. This task can be invoked by executing `hobo my-namespace my-task`.
 
+### Invoking a rake task in code
+It is possible and in some cases necessary to invoke rake tasks in code. The current `before` and `after` implementations may require this for dependencies for example.
+
+You can invoke a rake task as follows:
+
+```ruby
+Rake::Task['my-namespace:my-task'].invoke
+```
+
 ## Hobo augmentations
 
 Hobo augments the basic Rake DSL in several ways. These enhancements are grouped in to "cli related", "task management related" and "utility".
@@ -212,5 +221,47 @@ after
 
 ### Utility
 
+Utility DSL methods are present to assist with common tasks. Unlike all of the other DSL enhancements they are designed for use inside tasks (though they will work outside too).
+
 #### shell
+
+The `shell` method is present to assist with running shell commands on the host machine. It handles non-zero exit codes, will automatically log command output to a file in case of error, can capture command output and stream command output to the terminal with optional line filtering and indenting. Output from the command sent to STDERR will automatically be coloured with the :error style defined by Hobo::Ui.
+
+In the event of an error, `shell` will raise a `Hobo::ExternalCommandError` exception. If you do not catch this error, the top level error handler will handle graceful error reporting & logging for you.
+
+##### Simple example
+```ruby
+namespace :test do
+  task :test do
+    puts shell "ls -l", :capture => true
+  end
+end
+```
+
+The above command simply runs `ls -l` and returns the captured output.
+
+##### Realtime
+```ruby
+namespace :test do
+  task :test do
+    shell "ls -l && sleep 2 && ls -l", :realtime => true, :indent => 2
+  end
+end
+```
+
+The above will run `ls -l` twice with a 1 second sleep between to highlight the fact that output is in realtime and will indent output by two characters.
+
+##### Line filtering
+```ruby
+namespace :test do
+  task :test do
+    shell "ls -l", :realtime => true, :indent => 2 do |line|
+      next if line =~ /^d/
+      line.reverse.strip
+    end
+  end
+end
+```
+
+The above example will run `ls -l`, filter out lines starting with 'd' (i.e. directories) and reverse the line. While contrived, this example shows how you can easily implement both filtering and mangling.
 #### locate
