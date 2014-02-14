@@ -4,7 +4,7 @@ Since Hobo tasks are Rake tasks under the hood, all Rake DSL features are suppor
 
 ## Rake DSL examples
 
-The most useful tools provided by the Rake DSL are the "desc", "namespace" and "task" methods. Here is an example of all three in use:
+The most useful tools provided by the Rake DSL are the `desc`, `namespace` and `task` methods. Here is an example of all three in use:
 
 ```ruby
 desc 'A namespace example'
@@ -20,9 +20,9 @@ namespace 'my-namespace' do
 end
 ```
 
-In this example, we define a namespace called 'my-namespace' with a description of 'A namespace example'. Hobo will use the namespace name to allow invocation from the command line and the description will be used in help text to describe the namespace.
+In this example, we define a namespace called `my-namespace` with a description of 'A namespace example'. Hobo will use the namespace name to allow invocation from the command line and the description will be used in help text to describe the namespace.
 
-Executing a namespace using the Hobo CLI (e.g. `hobo my-namespace`) will list all visible subtasks. By default, namespaces and tasks that do not have descriptions are hidden. These can be shown by passing the "--all" flag as such: `hobo my-namespace --all`.
+Executing a namespace using the Hobo CLI (e.g. `hobo my-namespace`) will list all visible subtasks. By default, namespaces and tasks that do not have descriptions are hidden. These can be shown by passing the `--all` flag as such: `hobo my-namespace --all`.
 
 In addition to the namespace, we have also defined a task called 'my-task' with a description of 'A task example'. This task can be invoked by executing `hobo my-namespace my-task`.
 
@@ -31,8 +31,11 @@ In addition to the namespace, we have also defined a task called 'my-task' with 
 Hobo augments the basic Rake DSL in several ways. These enhancements are grouped in to "cli related", "task management related" and "utility".
 
 ### CLI related augmentations
+
+CLI related hobo augementations all assist with providing additional CLI related functionality centered around options and help.
+
 #### long_desc
-'long_desc' allows task automators to provide additional help for namespaces or tasks. When help for a task is invoked with `hobo my-namespace my-task --help` the "long_desc" content will be prepended to the help output.
+`long_desc` allows task automators to provide additional help for namespaces or tasks. When help for a task is invoked with `hobo my-namespace my-task --help` the `long_desc` content will be prepended to the help output.
 
 ##### Example
 ```ruby
@@ -67,7 +70,7 @@ Global options:
 ```
 
 #### option
-'option' allows task automators to accept command line options to their rake tasks. The option parser in use is called slop (https://github.com/leejarvis/slop) and we are simply proxying to the "on" method on a slop instance. This means that all parameters valid for a slop option are valid for a Hobo option.
+`option` allows task automators to accept command line options to their rake tasks. The option parser in use is called slop (https://github.com/leejarvis/slop) and we are simply proxying to the `on` method on a slop instance. This means that all parameters valid for a slop option are valid for a Hobo option.
 
 ##### Example
 ```ruby
@@ -81,7 +84,7 @@ namespace 'my-namespace' do
 end
 ```
 
-In this example, we define an option with both short '-t' and long '--test' options. This option does not accept arguments which means it will be presented to the task as a boolean flag. We also define the '-a' / '--arg' option which will accept an argument. This is indicated by the trailing '='.
+In this example, we define an option with both short `-t` and long `--test` options. This option does not accept arguments which means it will be presented to the task as a boolean flag. We also define the `-a` / `--arg` option which will accept an argument. This is indicated by the trailing '='.
 Both options are available in the `task.opts` hash by their long option name.
 
 Help for these options appears as so:
@@ -105,7 +108,7 @@ Arg: test
 ```
 
 #### hidden
-The 'hidden' method simply tells Hobo that you wish to hide the following namespace or task even though it would normally be visible in help. This is useful for tasks for which you want to provide descriptions but are not generally useful.
+The `hidden` method simply tells Hobo that you wish to hide the following namespace or task even though it would normally be visible in help. This is useful for tasks for which you want to provide descriptions but are not generally useful.
 
 ##### Example
 ```ruby
@@ -127,9 +130,85 @@ When invoking `hobo --help` the 'my-namespace' namespace will not appear in the 
 
 ### Task related
 
+Task related augmentations provide additional functionality to manipulate rake tasks. These are generally useful where an existing task needs per-project or per-user customization.
+
 #### replace
+
+The `replace` method is to be used to entirely replace an existing task. As with all task related DSL methods you must use the 'namespace:task' notation to reference the task to replace. Nested namespaces are possible and accessible with the 'ns1:ns2:task' notation. `replace` should be used sparingly where the existing functionality is deeply embedded in an existing task but problematic or completely inadequate for some reason. Please do bear in mind that if you completely change the implementation, tasks that depend upon the one you're replacing may break.
+
+##### Example
+```ruby
+namespace :ns do
+  task :test do
+    puts "test"
+  end
+
+  task :dependency do
+    puts "dependency"
+  end
+end
+
+replace 'ns:test' => [ 'ns:dependency' ] do
+  puts "Completely replaced test"
+end
+```
+
+In this example we're completely replacing the task 'test' in the 'ns' namespace with a custom block of code. The replace block can act just like a 'task' block so it is possible to define dependencies as normal. Since we're entirely replacing the old task, all old dependencies are cleared.
+
+```
+> hobo ns test
+dependency
+Completely replaced test
+```
+
 #### before
+
+The `before` DSL method is implemented in the rake-hooks gem and is present to allow hooking custom functionality in before an existing task. Unfortunately it is not possible to use the capistrano style `before 'task', 'other_task'` style invocation although this enhancement is on the cards.
+
+##### Example
+```ruby
+namespace :test do
+  task :test do
+    puts "test"
+  end
+end
+
+before 'test:test' do
+  puts "before"
+end
+```
+
+In this example we're simply hooking up a custom block before the 'test:test' task.
+
+```
+> hobo test test
+before
+test
+```
+
 #### after
+The `after` DSL method is implemented in the rake-hooks gem and is present to allow hooking custom functionality in after an existing task. Unfortunately it is not possible to use the capistrano style `after 'task', 'other_task'` style invocation although this enhancement is on the cards.
+
+##### Example
+```ruby
+namespace :test do
+  task :test do
+    puts "test"
+  end
+end
+
+after 'test:test' do
+  puts "after"
+end
+```
+
+In this example we're simply hooking up a custom block after the 'test:test' task.
+
+```
+> hobo test test
+test
+after
+```
 
 ### Utility
 
