@@ -14,6 +14,8 @@
 	- [Utility](#utility)
 		- [shell](#shell)
 		- [locate](#locate)
+		- [vm_shell](#vm_shell)
+		- [vm_mysql](#vm_mysql)
 
 Hobo has been designed to easily allow project specific task creation by providing a DSL to be used in a project level "Hobofile". All tasks provided by Hobo are written in this same DSL so the full power of it is exposed to project task automators.
 
