@@ -530,3 +530,13 @@ Debug output is both sent to terminal and to /tmp/hobo_debug.log.
 In the event of an error, error details will be stored in /tmp/hobo_error.log.
 
 If you report an issue with hobo, we'll probably ask you for either or both of these files.
+
+# Docs TODO
+## User configuration using ~/.hobo/Hobofile
+### Modifying configuration not otherwise exposed
+### Adding system wide tasks
+### Changing color scheme
+### Extension by monkey patch
+
+## Useful libs for project automators
+The basic DSL is documented at [Hobofile DSL](#wiki-hobofile-dsl) but supporting libraries are not (S3Sync, HostCheck, Hobo::Ui etc).
