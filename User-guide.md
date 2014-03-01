@@ -532,6 +532,9 @@ In the event of an error, error details will be stored in /tmp/hobo_error.log.
 If you report an issue with hobo, we'll probably ask you for either or both of these files.
 
 # Docs TODO
+## Restructure docs to multiple pages
+Docs were dumped in to a single page for ease of editing. Now that the guts of them are here we should split them up.
+
 ## User configuration using ~/.hobo/Hobofile
 ### Modifying configuration not otherwise exposed
 ### Adding system wide tasks
