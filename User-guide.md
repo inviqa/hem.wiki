@@ -58,7 +58,7 @@ This will provide you with a `hobo` command executable from anywhere on your sys
 
 ## I just want to try it out...
 
-Have a look at the [HOWTO](#HOWTO) section.
+Have a look at the [HOWTO](#howto) section.
 
 # Project templates with `hobo seed`
 
