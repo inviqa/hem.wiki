@@ -5,6 +5,20 @@ Hobo is a multipurpose command line tool to help developers at Inviqa with day t
 
 ## How do I install hobo?
 
+### System prerequisites
+
+Hobo is a thin wrapper over our commonly used tools and as such they still need to be available. The following commands should be available before installing hobo on any platform. OSX and most linux distributions come with many of these by default but windows requires extra steps to ensure they're present. Please see the [windows](#windows) section for more details.
+
+Here is a list of the tools that need to be on the path:
+
+- ssh
+- tar
+- git
+- ruby
+- rubygems
+- bundler (rubygem)
+- vagrant (1.3.5+)
+
 ### Install ruby
 
 Hobo is written in ruby and is distributed via rubygems so these must be installed prior to installing hobo. If you already have ruby installed with one of the methods below, please skip to [Install the hobo gem](#install-the-hobo-gem)
