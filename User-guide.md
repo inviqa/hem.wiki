@@ -545,6 +545,16 @@ In the event of an error, error details will be stored in /tmp/hobo_error.log.
 
 If you report an issue with hobo, we'll probably ask you for either or both of these files.
 
+## Bundler issues
+
+Hobo 0.0.10-rc10 requires Bundler 1.5.2+. Using a system-wide different version (e.g. 1.6.2) might generate some issues, like not being able to install all necessary dependencies. 
+
+The Bundler requirements might be loosen in a future release. As a temporary fix, you can install Bundler 1.5.3: 
+```
+gem uninstall bundler
+gem install bundler -v 1.5.3
+```
+
 # Docs TODO
 ## Restructure docs to multiple pages
 Docs were dumped in to a single page for ease of editing. Now that the guts of them are here we should split them up.
