@@ -323,6 +323,15 @@ Hobo expects your project to have its own S3 bucket. Access control is managed u
 
 This scheme means that support can easily delete a user from the AWS account to revoke all asset access. It also allows for client access to assets by means of a client account for AWS. If necessary, clients can be added to a read-only group for the project to prevent any potential mishaps or abuse.
 
+### S3 troubleshooting
+
+New buckets usually require at least 30 minutes for DNS propagation.
+When running `hobo assets upload` against a fresh bucket, you might encounter the following error message:
+```ruby
+(AWS::S3::Errors::TemporaryRedirect) Please re-send this request to the specified temporary endpoint. Continue to use the original request endpoint for future requests.
+```
+This might be caused by regional config distribution. Simply waiting ~1.5-2 hours normally fixes it.
+
 ### Synchronisation
 
 Hobo supports synchronisation both from remote to local and local to remote. It does not support remote to remote so if this is required you'll need to download the assets locally first.
