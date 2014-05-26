@@ -11,7 +11,7 @@ rbenv install 2.1.1
 rbenv global 2.1.1
 ```
 
-# Install the hobo gem
+## Install the hobo gem
 
 Once ruby is installed you can install hobo by executing the following command:
 
