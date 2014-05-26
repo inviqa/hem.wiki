@@ -11,6 +11,20 @@ rbenv install 2.1.1
 rbenv global 2.1.1
 ```
 
+## System prerequisites
+
+Hobo is a thin wrapper over our commonly used tools and as such they still need to be available; most of them ship with OSX and the ruby related ones (ruby, gem & bundler) should be taken care of with the rbenv install. The ones marked in bold will require you to install them independently.
+
+Tools that need to be on the path:
+
+- ssh
+- tar
+- git
+- ruby
+- gem
+- bundler (rubygem)
+- **[vagrant (1.5.0+)](http://www.vagrantup.com/downloads.html)**
+
 ## Install the hobo gem
 
 Once ruby is installed you can install hobo by executing the following command:
