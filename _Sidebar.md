@@ -1,3 +1,4 @@
+* [What is Hobo?](https://github.com/inviqa/hobo-gem/wiki/Home)
 * **Installing**
   * [OSX](https://github.com/inviqa/hobo-gem/wiki/Installing-on-OSX)
   * [Linux](https://github.com/inviqa/hobo-gem/wiki/Installing-on-Linux)
