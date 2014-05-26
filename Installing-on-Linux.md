@@ -14,6 +14,19 @@ Once installed, execute the following:
 rbenv install 1.9.3-p545
 rbenv global 1.9.3
 ```
+## System prerequisites
+
+Hobo is a thin wrapper over our commonly used tools and as such they still need to be available. Most linux distributions come with many of these by default and the ruby related commands (ruby, gem & bundler) should be taken care of by the rbenv install but you should double check they available to be sure. Specific distribution instructions are beyond the scope of this guide.
+
+Tools that need to be on the path:
+
+- ssh
+- tar
+- git
+- ruby
+- gem
+- bundler (rubygem)
+- [vagrant (1.3.5+)](http://www.vagrantup.com/downloads.html)
 
 ## Install the hobo gem
 
