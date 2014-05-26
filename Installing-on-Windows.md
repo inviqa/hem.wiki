@@ -15,3 +15,13 @@ Unfortunately windows is a tricky platform to deal with when it comes to utilizi
 - Ideally you will have PHP installed, available on the PATH and capable of running composer
 
 For the most important of these aspects you can use `hobo system check` to see if your setup needs anything.
+
+## Install the hobo gem
+
+Once ruby is installed you can install hobo by executing the following command:
+
+```
+gem install hobo-inviqa
+```
+
+This will provide you with a `hobo` command executable from anywhere on your system.
