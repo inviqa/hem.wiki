@@ -1,5 +1,3 @@
-# Installing on Windows
-
 The recommended method for installing ruby on windows is using RubyInstaller from http://rubyinstaller.org/downloads. The 1.9.3 installer will provide the best backwards compatibility for older projects. You will also need to install the DevKit which is available on the same page as the installer. Be sure to get the correct DevKit for 1.9.3.
 
 Detailed instructions for the devkit are available here: https://github.com/oneclick/rubyinstaller/wiki/Development-Kit#wiki-installation-instructions
