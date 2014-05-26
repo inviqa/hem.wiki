@@ -15,7 +15,7 @@ rbenv install 1.9.3-p545
 rbenv global 1.9.3
 ```
 
-# Install the hobo gem
+## Install the hobo gem
 
 Once ruby is installed you can install hobo by executing the following command:
 
