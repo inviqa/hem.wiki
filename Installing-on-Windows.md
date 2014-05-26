@@ -10,9 +10,22 @@ Unfortunately windows is a tricky platform to deal with when it comes to utilizi
 - You must select "Use git and unix tools everywhere" in the git bash setup
 - Ideally you should have ssh-agent running to minimize git password prompts
 - You must have your user.name and user.email git config set
-- Ideally you will have PHP installed, available on the PATH and capable of running composer
 
 For the most important of these aspects you can use `hobo system check` to see if your setup needs anything.
+
+## System prerequisites
+
+Hobo is a thin wrapper over our commonly used tools and as such they still need to be available. The following commands should be available before installing hobo on windows. The ssh, tar and git commands should be provided by the Git bash installer and the ruby related commands (ruby, gem & bundle) by RubyInstaller. Vagrant will need to be installed too.
+
+Here is a list of the tools that need to be on the path:
+
+- ssh
+- tar
+- git
+- ruby
+- rubygems
+- bundler (rubygem)
+- [vagrant (1.5.0+)](http://www.vagrantup.com/downloads.html)
 
 ## Install the hobo gem
 
