@@ -1,74 +1,9 @@
-# Introduction
-## What is hobo?
 
-Hobo is a multipurpose command line tool to help developers at Inviqa with day to day tasks. These include setting up new projects, ensuring development machines are configured correctly, starting, stopping and connecting to virtual machines and storing or retrieving project assets. The tool seeks to eliminate common problems by automating workarounds or bugfixes or by providing advice and feedback channels where this is not possible. The automation aspect of the tool also means that developers using it are all doing things the same way so project configurations and tooling are more consistent.
+***
 
-## How do I install hobo?
+### Please note that this documentation is in the process of being refactored and as such may contain missing links or references to sections / pages that have been moved elsewhere.
 
-### System prerequisites
-
-Hobo is a thin wrapper over our commonly used tools and as such they still need to be available. The following commands should be available before installing hobo on any platform. OSX and most linux distributions come with many of these by default but windows requires extra steps to ensure they're present. Please see the [windows](#windows) section for more details.
-
-Here is a list of the tools that need to be on the path:
-
-- ssh
-- tar
-- git
-- ruby
-- rubygems
-- bundler (rubygem)
-- vagrant (1.3.5+)
-
-### Install ruby
-
-Hobo is written in ruby and is distributed via rubygems so these must be installed prior to installing hobo. If you already have ruby installed with one of the methods below, please skip to [Install the hobo gem](#install-the-hobo-gem)
-
-#### OSX / Linux
-
-While OSX and many distributions of linux ship with ruby by default we do not recommend using your system ruby install. Installing gems requires elevated privileges and only one version is easily supported.
-
-The preferred method to use ruby is to use rbenv. You can install rbenv with the following command:
-
-```
-curl https://raw.github.com/fesplugas/rbenv-installer/master/bin/rbenv-installer | bash
-```
-
-Once installed, execute the following:
-
-```
-rbenv install 1.9.3-p545
-rbenv global 1.9.3
-```
-
-Skip to [Install the hobo gem](#install-the-hobo-gem)
-
-#### Windows
-
-The recommended method for installing ruby on windows is using RubyInstaller from http://rubyinstaller.org/downloads. The 1.9.3 installer will provide the best backwards compatibility for older projects. You will also need to install the DevKit which is available on the same page as the installer. Be sure to get the correct DevKit for 1.9.3.
-
-Detailed instructions for the devkit are available here: https://github.com/oneclick/rubyinstaller/wiki/Development-Kit#wiki-installation-instructions
-
-### Additional windows requirements
-
-Unfortunately windows is a tricky platform to deal with when it comes to utilizing the kind of tools necessary for our day to day tasks. Hobo has been thoroughly tested on windows but requires some key things to work properly:
-
-- You must have git bash installed (http://git-scm.com/downloads)
-- You must select "Use git and unix tools everywhere" in the git bash setup
-- Ideally you should have ssh-agent running to minimize git password prompts
-- You must have your user.name and user.email git config set
-- Ideally you will have PHP installed, available on the PATH and capable of running composer
-
-For the most important of these aspects you can use `hobo system check` to see if your setup needs anything.
-
-### Install the hobo gem
-
-Once ruby is installed you can install hobo by executing the following command:
-
-```
-gem install hobo-inviqa
-```
-
-This will provide you with a `hobo` command executable from anywhere on your system.
+***
 
 ## I just want to try it out...
 
