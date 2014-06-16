@@ -8,6 +8,7 @@ Unfortunately windows is a tricky platform to deal with when it comes to utilizi
 
 - You must have git bash installed (http://git-scm.com/downloads)
 - You must select "Use git and unix tools everywhere" in the git bash setup
+- You must also select "Checkout as-is, Commit as-is" when prompted by Git Bash setup
 - Ideally you should have ssh-agent running to minimize git password prompts
 - You must have your user.name and user.email git config set
 
