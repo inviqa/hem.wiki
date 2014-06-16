@@ -11,6 +11,7 @@ Unfortunately windows is a tricky platform to deal with when it comes to utilizi
 - You must also select "Checkout as-is, Commit as-is" when prompted by Git Bash setup
 - Ideally you should have ssh-agent running to minimize git password prompts
 - You must have your user.name and user.email git config set
+- C:\Windows\System32\Drivers\etc\hosts must be writable by everyone until UAC support is implemented
 
 For the most important of these aspects you can use `hobo system check` to see if your setup needs anything.
 
