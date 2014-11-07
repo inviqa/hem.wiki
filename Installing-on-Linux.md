@@ -1,4 +1,4 @@
-Hobo is written in ruby and is distributed via rubygems so these must be installed prior to installing hobo. If you already have ruby installed with one of the methods below, please skip to [Install the hobo gem](#install-the-hobo-gem)
+Hobo is written in ruby and is distributed via rubygems so these must be installed prior to installing hobo.
 
 While many distributions of linux ship with ruby by default we do not recommend using your system ruby install. Installing gems requires elevated privileges and only one version is easily supported.
 
