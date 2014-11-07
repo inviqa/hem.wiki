@@ -12,7 +12,7 @@ Once installed, execute the following:
 
 ```
 rbenv install 1.9.3-p545
-rbenv global 1.9.3
+rbenv global 1.9.3-p545
 ```
 ## System prerequisites
 
