@@ -8,6 +8,10 @@ brew tap inviqa/tools
 brew cask install hem
 ```
 
+## After installation
+
+After installation, follow [Adding Ruby and Hem installed Gems to the path](https://github.com/inviqa/hem/wiki/Adding-Ruby-and-Hem-installed-Gems-to-the-path)
+
 ## System prerequisites
 
 Hem is a self-contained install for it's language-specific requirements, however

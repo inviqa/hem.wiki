@@ -33,6 +33,11 @@ sudo yum install hem
 Note if using a version of Fedora, the same as above can also be used, as the
 only dependency is glibc, which is mostly forwards compatible.
 
+## After installation
+
+After installation, follow [Adding Ruby and Hem installed Gems to the path](https://github.com/inviqa/hem/wiki/Adding-Ruby-and-Hem-installed-Gems-to-the-path)
+
+
 ## System prerequisites
 
 Hem is a self-contained install for it's language-specific requirements, however

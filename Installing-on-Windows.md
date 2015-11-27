@@ -38,3 +38,7 @@ gem install hem
 ```
 
 This will provide you with a `hem` command executable from anywhere on your system.
+
+## After installation
+
+After installation, follow [Adding Ruby and Hem installed Gems to the path](https://github.com/inviqa/hem/wiki/Adding-Ruby-and-Hem-installed-Gems-to-the-path)
