@@ -2,6 +2,6 @@ Hem is a multipurpose command line tool to help developers at Inviqa with day to
 
 Follow the link for your platform to find out how to install it:
 
-* [OSX](https://github.com/inviqa/hem-gem/wiki/Installing-on-OSX)
-* [Linux](https://github.com/inviqa/hem-gem/wiki/Installing-on-Linux)
-* [Windows](https://github.com/inviqa/hem-gem/wiki/Installing-on-Windows)
+* [OSX](https://github.com/inviqa/hem/wiki/Installing-on-OSX)
+* [Linux](https://github.com/inviqa/hem/wiki/Installing-on-Linux)
+* [Windows](https://github.com/inviqa/hem/wiki/Installing-on-Windows)
