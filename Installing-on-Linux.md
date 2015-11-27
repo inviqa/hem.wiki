@@ -2,7 +2,7 @@ Hem can be installed on Linux distributions that support apt and yum repositorie
 
 ## Installation methods on Linux
 
-### Debian:
+### Debian
 
 ```
 wget -qO - https://d1jdmufvjzz21w.cloudfront.net/GPG-KEY-inviqa-tools | sudo apt-key add -
@@ -11,7 +11,7 @@ sudo apt-get update
 sudo apt-get install hem
 ```
 
-Ubuntu:
+### Ubuntu
 
 ```
 wget -qO - https://d1jdmufvjzz21w.cloudfront.net/GPG-KEY-inviqa-tools | sudo apt-key add -
@@ -23,7 +23,7 @@ sudo apt-get install hem
 Note if using a later version of Ubuntu, just use trusty as the distribution
 above, as the only dependency is glibc, which is mostly forwards compatible.
 
-RHEL/CentOS/OEL/SL
+### RHEL/CentOS/OEL/SL
 
 ```
 sudo wget -O /etc/yum.repos.d/inviqa-tools.repo https://d1jdmufvjzz21w.cloudfront.net/repos/el6/inviqa-tools.repo
