@@ -4,7 +4,7 @@ Detailed instructions for the devkit are available here: https://github.com/onec
 
 ## Additional windows requirements
 
-Unfortunately windows is a tricky platform to deal with when it comes to utilizing the kind of tools necessary for our day to day tasks. Hobo has been thoroughly tested on windows but requires some key things to work properly:
+Unfortunately windows is a tricky platform to deal with when it comes to utilizing the kind of tools necessary for our day to day tasks. Hem has been thoroughly tested on windows but requires some key things to work properly:
 
 - You must have git bash installed (http://git-scm.com/downloads)
 - You must select "Use git and unix tools everywhere" in the git bash setup
@@ -13,11 +13,11 @@ Unfortunately windows is a tricky platform to deal with when it comes to utilizi
 - You must have your user.name and user.email git config set
 - C:\Windows\System32\Drivers\etc\hosts must be writable by everyone until UAC support is implemented
 
-For the most important of these aspects you can use `hobo system check` to see if your setup needs anything.
+For the most important of these aspects you can use `hem system check` to see if your setup needs anything.
 
 ## System prerequisites
 
-Hobo is a thin wrapper over our commonly used tools and as such they still need to be available. The following commands should be available before installing hobo on windows. The ssh, tar and git commands should be provided by the Git bash installer and the ruby related commands (ruby, gem & bundle) by RubyInstaller. Vagrant will need to be installed too.
+Hem is a thin wrapper over our commonly used tools and as such they still need to be available. The following commands should be available before installing hem on windows. The ssh, tar and git commands should be provided by the Git bash installer and the ruby related commands (ruby, gem & bundle) by RubyInstaller. Vagrant will need to be installed too.
 
 Here is a list of the tools that need to be on the path:
 
@@ -29,12 +29,12 @@ Here is a list of the tools that need to be on the path:
 - bundler (rubygem)
 - [vagrant (1.5.0+)](http://www.vagrantup.com/downloads.html)
 
-## Install the hobo gem
+## Install the hem gem
 
-Once ruby is installed you can install hobo by executing the following command:
+Once ruby is installed you can install Hem by executing the following command:
 
 ```
-gem install hobo-inviqa
+gem install hem
 ```
 
-This will provide you with a `hobo` command executable from anywhere on your system.
+This will provide you with a `hem` command executable from anywhere on your system.

@@ -1,39 +1,47 @@
-Hobo is written in ruby and is distributed via rubygems so these must be installed prior to installing hobo.
+Hem can be installed on Linux distributions that support apt and yum repositories.
 
-While many distributions of linux ship with ruby by default we do not recommend using your system ruby install. Installing gems requires elevated privileges and only one version is easily supported.
+## Installation methods on Linux
 
-The preferred method to use ruby is to use rbenv. You can install rbenv with the following command:
-
-```
-curl https://raw.github.com/fesplugas/rbenv-installer/master/bin/rbenv-installer | bash
-```
-
-Once installed, execute the following:
+### Debian:
 
 ```
-rbenv install 1.9.3-p545
-rbenv global 1.9.3-p545
+wget -qO - https://d1jdmufvjzz21w.cloudfront.net/GPG-KEY-inviqa-tools | sudo apt-key add -
+echo "deb https://dx6pc3giz7k1r.cloudfront.net/repos/debian <one of squeeze|wheezy|jessie> main" | sudo tee /etc/apt/sources.list.d/inviqa-tools.list
+sudo apt-get update
+sudo apt-get install hem
 ```
+
+Ubuntu:
+
+```
+wget -qO - https://d1jdmufvjzz21w.cloudfront.net/GPG-KEY-inviqa-tools | sudo apt-key add -
+echo "deb https://dx6pc3giz7k1r.cloudfront.net/repos/ubuntu <one of precise|trusty> main" | sudo tee /etc/apt/sources.list.d/inviqa-tools.list
+sudo apt-get update
+sudo apt-get install hem
+```
+
+Note if using a later version of Ubuntu, just use trusty as the distribution
+above, as the only dependency is glibc, which is mostly forwards compatible.
+
+RHEL/CentOS/OEL/SL
+
+```
+sudo wget -O /etc/yum.repos.d/inviqa-tools.repo https://d1jdmufvjzz21w.cloudfront.net/repos/el6/inviqa-tools.repo
+sudo yum install hem
+```
+
+Note if using a version of Fedora, the same as above can also be used, as the
+only dependency is glibc, which is mostly forwards compatible.
+
 ## System prerequisites
 
-Hobo is a thin wrapper over our commonly used tools and as such they still need to be available. Most linux distributions come with many of these by default and the ruby related commands (ruby, gem & bundler) should be taken care of by the rbenv install but you should double check they available to be sure. Specific distribution instructions are beyond the scope of this guide.
+Hem is a self-contained install for it's language-specific requirements, however
+additional tools need to be available, which should be installed separately.
+
 
 Tools that need to be on the path:
 
 - ssh
 - tar
 - git
-- ruby
-- gem
-- bundler (rubygem)
-- [vagrant (1.3.5+)](http://www.vagrantup.com/downloads.html)
-
-## Install the hobo gem
-
-Once ruby is installed you can install hobo by executing the following command:
-
-```
-gem install hobo-inviqa
-```
-
-This will provide you with a `hobo` command executable from anywhere on your system.
+- [vagrant (1.5.0+)](http://www.vagrantup.com/downloads.html)

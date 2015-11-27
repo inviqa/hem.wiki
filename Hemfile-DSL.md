@@ -2,7 +2,7 @@
 
 - [Rake DSL examples](#rake-dsl-examples)
 	- [Invoking a rake task in code](#invoking-a-rake-task-in-code)
-- [Hobo augmentations](#hobo-augmentations)
+- [Hem augmentations](#hem-augmentations)
 	- [CLI related augmentations](#cli-related-augmentations)
 		- [long_desc](#long_desc)
 		- [option](#option)
@@ -17,9 +17,9 @@
 		- [vm_shell](#vm_shell)
 		- [vm_mysql](#vm_mysql)
 
-Hobo has been designed to easily allow project specific task creation by providing a DSL to be used in a project level "Hobofile". All tasks provided by Hobo are written in this same DSL so the full power of it is exposed to project task automators.
+Hem has been designed to easily allow project specific task creation by providing a DSL to be used in a project level "Hemfile". All tasks provided by Hem are written in this same DSL so the full power of it is exposed to project task automators.
 
-Since Hobo tasks are Rake tasks under the hood, all Rake DSL features are supported. In context, some may be more useful than others.
+Since Hem tasks are Rake tasks under the hood, all Rake DSL features are supported. In context, some may be more useful than others.
 
 ## Rake DSL examples
 
@@ -39,11 +39,11 @@ namespace 'my-namespace' do
 end
 ```
 
-In this example, we define a namespace called `my-namespace` with a description of 'A namespace example'. Hobo will use the namespace name to allow invocation from the command line and the description will be used in help text to describe the namespace.
+In this example, we define a namespace called `my-namespace` with a description of 'A namespace example'. Hem will use the namespace name to allow invocation from the command line and the description will be used in help text to describe the namespace.
 
-Executing a namespace using the Hobo CLI (e.g. `hobo my-namespace`) will list all visible subtasks. By default, namespaces and tasks that do not have descriptions are hidden. These can be shown by passing the `--all` flag as such: `hobo my-namespace --all`.
+Executing a namespace using the Hem CLI (e.g. `hem my-namespace`) will list all visible subtasks. By default, namespaces and tasks that do not have descriptions are hidden. These can be shown by passing the `--all` flag as such: `hem my-namespace --all`.
 
-In addition to the namespace, we have also defined a task called 'my-task' with a description of 'A task example'. This task can be invoked by executing `hobo my-namespace my-task`.
+In addition to the namespace, we have also defined a task called 'my-task' with a description of 'A task example'. This task can be invoked by executing `hem my-namespace my-task`.
 
 ### Invoking a rake task in code
 It is possible and in some cases necessary to invoke rake tasks in code. The current `before` and `after` implementations may require this for dependencies for example.
@@ -54,16 +54,16 @@ You can invoke a rake task as follows:
 Rake::Task['my-namespace:my-task'].invoke
 ```
 
-## Hobo augmentations
+## Hem augmentations
 
-Hobo augments the basic Rake DSL in several ways. These enhancements are grouped in to "cli related", "task management related" and "utility".
+Hem augments the basic Rake DSL in several ways. These enhancements are grouped in to "cli related", "task management related" and "utility".
 
 ### CLI related augmentations
 
-CLI related hobo augementations all assist with providing additional CLI related functionality centered around options and help.
+CLI related Hem augementations all assist with providing additional CLI related functionality centered around options and help.
 
 #### long_desc
-`long_desc` allows task automators to provide additional help for namespaces or tasks. When help for a task is invoked with `hobo my-namespace my-task --help` the `long_desc` content will be prepended to the help output.
+`long_desc` allows task automators to provide additional help for namespaces or tasks. When help for a task is invoked with `hem my-namespace my-task --help` the `long_desc` content will be prepended to the help output.
 
 ##### Example
 ```ruby
@@ -75,17 +75,17 @@ namespace 'my-namespace' do
 end
 ```
 
-When `hobo my-namespace my-task --help` is executed, the help output looks as follows:
+When `hem my-namespace my-task --help` is executed, the help output looks as follows:
 
 ```
-> hobo my-namespace my-task --help
+> hem my-namespace my-task --help
 
 This is a long description
 
 Weeeeeee!
 
 Usage:
-  hobo my-namespace my-task [options]
+  hem my-namespace my-task [options]
 
 Global options:
       --debug                  Enable debugging
@@ -98,7 +98,7 @@ Global options:
 ```
 
 #### option
-`option` allows task automators to accept command line options to their rake tasks. The option parser in use is called slop (https://github.com/leejarvis/slop) and we are simply proxying to the `on` method on a slop instance. This means that all parameters valid for a slop option are valid for a Hobo option.
+`option` allows task automators to accept command line options to their rake tasks. The option parser in use is called slop (https://github.com/leejarvis/slop) and we are simply proxying to the `on` method on a slop instance. This means that all parameters valid for a slop option are valid for a Hem option.
 
 ##### Example
 ```ruby
@@ -118,7 +118,7 @@ Both options are available in the `task.opts` hash by their long option name.
 Help for these options appears as so:
 
 ```
-> hobo my-namespace my-task --help
+> hem my-namespace my-task --help
 
 ... SNIP ...
 
@@ -130,13 +130,13 @@ Command options:
 Invoking the command:
 
 ```
-> hobo my-namespace my-task -t --arg=test
+> hem my-namespace my-task -t --arg=test
 Test: true
 Arg: test
 ```
 
 #### hidden
-The `hidden` method simply tells Hobo that you wish to hide the following namespace or task even though it would normally be visible in help. This is useful for tasks for which you want to provide descriptions but are not generally useful.
+The `hidden` method simply tells Hem that you wish to hide the following namespace or task even though it would normally be visible in help. This is useful for tasks for which you want to provide descriptions but are not generally useful.
 
 ##### Example
 ```ruby
@@ -154,7 +154,7 @@ namespace 'my-namespace' do
 end
 ```
 
-When invoking `hobo --help` the 'my-namespace' namespace will not appear in the command list. Equally when invoking `hobo my-namespace --help` the 'my-hidden-task' task will not be visible. Visibility is overridden with the '--all' flag so `hobo my-namespace --help --all` would show both the 'my-hidden-task' and 'my-task'  tasks.
+When invoking `hem --help` the 'my-namespace' namespace will not appear in the command list. Equally when invoking `hem my-namespace --help` the 'my-hidden-task' task will not be visible. Visibility is overridden with the '--all' flag so `hem my-namespace --help --all` would show both the 'my-hidden-task' and 'my-task'  tasks.
 
 ### Task related
 
@@ -184,7 +184,7 @@ end
 In this example we're completely replacing the task 'test' in the 'ns' namespace with a custom block of code. The replace block can act just like a 'task' block so it is possible to define dependencies as normal. Since we're entirely replacing the old task, all old dependencies are cleared.
 
 ```
-> hobo ns test
+> hem ns test
 dependency
 Completely replaced test
 ```
@@ -209,7 +209,7 @@ end
 In this example we're simply hooking up a custom block before the 'test:test' task.
 
 ```
-> hobo test test
+> hem test test
 before
 test
 ```
@@ -233,7 +233,7 @@ end
 In this example we're simply hooking up a custom block after the 'test:test' task.
 
 ```
-> hobo test test
+> hem test test
 test
 after
 ```
@@ -244,9 +244,9 @@ Utility DSL methods are present to assist with common tasks. Unlike all of the o
 
 #### shell
 
-The `shell` method is present to assist with running shell commands on the host machine. It handles non-zero exit codes, will automatically log command output to a file in case of error, can capture command output and stream command output to the terminal with optional line filtering and indenting. Output from the command sent to STDERR will automatically be coloured with the :error style defined by Hobo::Ui.
+The `shell` method is present to assist with running shell commands on the host machine. It handles non-zero exit codes, will automatically log command output to a file in case of error, can capture command output and stream command output to the terminal with optional line filtering and indenting. Output from the command sent to STDERR will automatically be coloured with the :error style defined by Hem::Ui.
 
-In the event of an error, `shell` will raise a `Hobo::ExternalCommandError` exception. If you do not catch this error, the top level error handler will handle graceful error reporting & logging for you.
+In the event of an error, `shell` will raise a `Hem::ExternalCommandError` exception. If you do not catch this error, the top level error handler will handle graceful error reporting & logging for you.
 
 ##### Simple example
 ```ruby
@@ -297,15 +297,15 @@ end
 Running this command results in the following output:
 
 ```
-> hobo test test
+> hem test test
 
   The following external command appears to have failed (exit status 2):
     ls -l /this/directory/probably/doesnt/exist
 
-  The output of the command has been logged to /tmp/hobo_error.log
+  The output of the command has been logged to /tmp/hem_error.log
 ```
 
-If you need to handle the command failure yourself, catch the `Hobo::ExternalCommandError`. It exposes the exit code, the command run and any output the command had. Please note that the `output` property of the exception is the file handle of the temporary log file used by hobo so you must use IO operations to read the contents.
+If you need to handle the command failure yourself, catch the `Hem::ExternalCommandError`. It exposes the exit code, the command run and any output the command had. Please note that the `output` property of the exception is the file handle of the temporary log file used by Hem so you must use IO operations to read the contents.
 
 #### locate
 
@@ -329,14 +329,14 @@ end
 The above command attempts to locate the "Vagrantfile" in the current project and displays the various paths as a result.
 
 ```
-> hobo test test
+> hem test test
 Pwd: /home/mike/inviqa/projects/redbull/tools/vagrant
 Full: tools/vagrant/Vagrantfile
 File: Vagrantfile
 ```
 
 #### vm_shell
-The `vm_shell` command allows you to easily execute commands using ssh within the VM. It requires ssh to be present on the path of the host. All options valid for the `shell` method are valid here. In order to use it you must have a hobo project config file located at tools/hobo/config.yaml and it must contain the "hostname" key with the hostname of the VM.
+The `vm_shell` command allows you to easily execute commands using ssh within the VM. It requires ssh to be present on the path of the host. All options valid for the `shell` method are valid here. In order to use it you must have a Hem project config file located at tools/hem/config.yaml and it must contain the "hostname" key with the hostname of the VM.
 
 ##### Example
 ```ruby
@@ -354,7 +354,7 @@ The `vm_mysql` command allows you to easily execute queries or apply dumps to th
 
 The :auto_echo option dictates whether content piped in via << is automatically wrapped in an echo command or not. This is enabled by default to allow adhoc queries to be used easily. It must be disabled to pipe file contents in.
 
-`vm_mysql` will attempt to lookup mysql credentials in the hobo project config file (tools/hobo/config.yaml) using the mysql.username and mysql.password keys. If these are not set, `vm_mysql` will default to root / root. Therefore, if your dev database has a different root password you must specify it via this config or the `vm_mysql` commands will not be able to connect to the database.
+`vm_mysql` will attempt to lookup mysql credentials in the hem project config file (tools/hem/config.yaml) using the mysql.username and mysql.password keys. If these are not set, `vm_mysql` will default to root / root. Therefore, if your dev database has a different root password you must specify it via this config or the `vm_mysql` commands will not be able to connect to the database.
 
 ##### Example
 ```ruby
