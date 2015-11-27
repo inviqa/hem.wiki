@@ -1,7 +1,7 @@
 Hem can be installed on recent OSX releases.
 
 ```
-brew install caskroom/cask/brew-cask`
+brew install caskroom/cask/brew-cask
 brew tap inviqa/tools
 brew cask install hem
 ```
