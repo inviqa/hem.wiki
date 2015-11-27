@@ -5,7 +5,7 @@ Hem can be installed on Linux distributions that support apt and yum repositorie
 ### Debian
 
 ```
-wget -qO - https://d1jdmufvjzz21w.cloudfront.net/GPG-KEY-inviqa-tools | sudo apt-key add -
+wget -qO - https://dx6pc3giz7k1r.cloudfront.net/GPG-KEY-inviqa-tools | sudo apt-key add -
 echo "deb https://dx6pc3giz7k1r.cloudfront.net/repos/debian <one of squeeze|wheezy|jessie> main" | sudo tee /etc/apt/sources.list.d/inviqa-tools.list
 sudo apt-get update
 sudo apt-get install hem
@@ -14,7 +14,7 @@ sudo apt-get install hem
 ### Ubuntu
 
 ```
-wget -qO - https://d1jdmufvjzz21w.cloudfront.net/GPG-KEY-inviqa-tools | sudo apt-key add -
+wget -qO - https://dx6pc3giz7k1r.cloudfront.net/GPG-KEY-inviqa-tools | sudo apt-key add -
 echo "deb https://dx6pc3giz7k1r.cloudfront.net/repos/ubuntu <one of precise|trusty> main" | sudo tee /etc/apt/sources.list.d/inviqa-tools.list
 sudo apt-get update
 sudo apt-get install hem
@@ -26,7 +26,7 @@ above, as the only dependency is glibc, which is mostly forwards compatible.
 ### RHEL/CentOS/OEL/SL
 
 ```
-sudo wget -O /etc/yum.repos.d/inviqa-tools.repo https://d1jdmufvjzz21w.cloudfront.net/repos/el6/inviqa-tools.repo
+sudo wget -O /etc/yum.repos.d/inviqa-tools.repo https://dx6pc3giz7k1r.cloudfront.net/repos/el6/inviqa-tools.repo
 sudo yum install hem
 ```
 
