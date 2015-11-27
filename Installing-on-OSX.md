@@ -1,5 +1,7 @@
 Hem can be installed on recent OSX releases.
 
+You will need to have [Homebrew](http://brew.sh/) installed beforehand.
+
 ```
 brew install caskroom/cask/brew-cask
 brew tap inviqa/tools
