@@ -26,7 +26,7 @@ if which hem > /dev/null; then eval "$(hem shell-init zsh --skip-host-checks)"; 
 for `fish`, add the following to `~/.config/fish/config.fish`
 
 ```
-. (hem shell-init fish --skip-host-checks)
+. (hem shell-init fish --skip-host-checks|psub)
 ```
 
 ### Using `hem exec ...`
