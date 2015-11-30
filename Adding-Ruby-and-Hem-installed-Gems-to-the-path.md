@@ -2,7 +2,7 @@ Hem, as an omnibus installation, contains ruby binaries stored in
 `/opt/hem/embedded/bin`.
 
 Additionally, gems installed via rubygems and bundler via Hem tasks are stored
-in `~/.hem/gems/2.2.3/`, with the binary scripts stored in `~/.hem/gems/2.2.3/bin`.
+in `~/.hem/gems/2.2.0/`, with the binary scripts stored in `~/.hem/gems/2.2.0/bin`.
 
 You can access these binaries either by:
 
