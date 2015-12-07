@@ -291,7 +291,7 @@ File archives do not have any re-application checks and will be re-extracted eve
 If you have need of a custom asset applicator (or wish to override the defaults) you can do so by registering your asset applicator with the `Hem.asset_applicators.register` method in your Hemfile. An example of such follows:
 
 ```ruby
-Hem.asset_applicators.register /.*\.zip/ do |file|
+Hem.asset_applicators.register 'zip', /.*\.zip/ do |file|
   Dir.chdir Hem.project_path do
     shell 'unzip', file.shellescape
   end
