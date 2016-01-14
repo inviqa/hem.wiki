@@ -17,7 +17,7 @@ for `bash`, add the following to `~/.bash_profile`:
 if which hem > /dev/null; then eval "$(hem shell-init bash --skip-host-checks)"; fi
 ```
 
-for `zsh`, add the following to `~/zshrc`:
+for `zsh`, add the following to `~/.zshrc`:
 
 ```
 if which hem > /dev/null; then eval "$(hem shell-init zsh --skip-host-checks)"; fi
