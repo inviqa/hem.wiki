@@ -14,8 +14,8 @@
 	- [Utility](#utility)
 		- [shell](#shell)
 		- [locate](#locate)
-		- [vm_shell](#vm_shell)
-		- [vm_mysql](#vm_mysql)
+		- [run_command](#run_command)
+		- [create_mysql_command](#create_mysql_command)
 
 Hem has been designed to easily allow project specific task creation by providing a DSL to be used in a project level "Hemfile". All tasks provided by Hem are written in this same DSL so the full power of it is exposed to project task automators.
 
