@@ -335,32 +335,34 @@ Full: tools/vagrant/Vagrantfile
 File: Vagrantfile
 ```
 
-#### vm_shell
-The `vm_shell` command allows you to easily execute commands using ssh within the VM. It requires ssh to be present on the path of the host. All options valid for the `shell` method are valid here. In order to use it you must have a Hem project config file located at tools/hem/config.yaml and it must contain the "hostname" key with the hostname of the VM.
+#### run_command
+The `run_command` command allows you to easily execute commands using ssh within the container environment.
+
+If the container is a VM, it requires ssh to be present on the path of the host. All options valid for the `shell` method are valid here. In order to use it you must have a Hem project config file located at tools/hem/config.yaml and it must contain the "hostname" key with the hostname of the VM.
 
 ##### Example
 ```ruby
 namespace :test do
   task :test do
-    vm_shell "ls -l", :realtime => true, :indent => 2
+    run_command "ls -l", :realtime => true, :indent => 2
   end
 end
 ```
 
 The above command will execute `ls -l` on the VM, displaying output in realtime with an indent of 2.
 
-#### vm_mysql
-The `vm_mysql` command allows you to easily execute queries or apply dumps to the MySQL database running in the VM. It allows piping of files or commands by means of an overloaded << operator. Please note that the vm_mysql command only generates the necessary command to pass to the `shell` helper which must be done manually as per the following examples.
+#### create_mysql_command
+The `create_mysql_command` command allows you to easily execute queries or apply dumps to the MySQL database running in the VM. It allows piping of files or commands by means of an overloaded << operator. Please note that the vm_mysql command only generates the necessary command to pass to the `shell` helper which must be done manually as per the following examples.
 
 The :auto_echo option dictates whether content piped in via << is automatically wrapped in an echo command or not. This is enabled by default to allow adhoc queries to be used easily. It must be disabled to pipe file contents in.
 
-`vm_mysql` will attempt to lookup mysql credentials in the hem project config file (tools/hem/config.yaml) using the mysql.username and mysql.password keys. If these are not set, `vm_mysql` will default to root / root. Therefore, if your dev database has a different root password you must specify it via this config or the `vm_mysql` commands will not be able to connect to the database.
+`vm_mysql` will attempt to lookup mysql credentials in the hem project config file (tools/hem/config.yaml) using the mysql.username and mysql.password keys. If these are not set, `create_mysql_command` will default to root / root. Therefore, if your dev database has a different root password you must specify it via this config or the `create_mysql_command` commands will not be able to connect to the database.
 
 ##### Example
 ```ruby
 namespace :test do
   task :test do
-    shell(vm_mysql << "CREATE DATABASE test;")
-    shell(vm_mysql(:db => "test", :auto_echo => false) << zcat mysqldump.sql)
+    run_command(create_mysql_command << "CREATE DATABASE test;")
+    run_command(create_mysql_command(:db => "test", :auto_echo => false) << zcat mysqldump.sql)
   end
 end
