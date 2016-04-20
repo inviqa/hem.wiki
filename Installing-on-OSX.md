@@ -11,6 +11,15 @@ brew cask install inviqa/tools/hem
 
 After installation, follow [Adding Ruby and Hem installed Gems to the path](https://github.com/inviqa/hem/wiki/Adding-Ruby-and-Hem-installed-Gems-to-the-path)
 
+## Upgrading
+
+Homebrew Cask sadly doesn't have an upgrade command, but you can just upgrade by running the install command again:
+
+```
+brew update
+brew cask install inviqa/tools/hem
+```
+
 ## System prerequisites
 
 Hem is a self-contained install for it's language-specific requirements, however
