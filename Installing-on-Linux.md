@@ -37,6 +37,20 @@ only dependency is glibc, which is mostly forwards compatible.
 
 After installation, follow [Adding Ruby and Hem installed Gems to the path](https://github.com/inviqa/hem/wiki/Adding-Ruby-and-Hem-installed-Gems-to-the-path)
 
+## Upgrading
+
+### Debian/Ubuntu
+
+```
+sudo apt-get update
+sudo apt-get upgrade hem
+```
+
+### RHEL/CentOS/OEL/SL
+
+```
+sudo yum update hem
+```
 
 ## System prerequisites
 
