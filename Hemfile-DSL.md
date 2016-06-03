@@ -238,7 +238,8 @@ In this example we're simply hooking up a custom block after the 'test:test' tas
 test
 after
 ```
-## Plugins
+
+### Plugins
 
 As of 1.1.0, Hem supports installing and including Hem plugins, which allow Hem task functionality to be loaded from an external Gem.
 
