@@ -11,6 +11,7 @@
 		- [replace](#replace)
 		- [before](#before)
 		- [after](#after)
+        - [Plugins](#plugins)
 	- [Utility](#utility)
 		- [shell](#shell)
 		- [locate](#locate)
@@ -236,6 +237,33 @@ In this example we're simply hooking up a custom block after the 'test:test' tas
 > hem test test
 test
 after
+```
+### Plugins
+
+As of 1.1.0, Hem supports installing and including Hem plugins, which allow Hem task functionality to be loaded from an external Gem.
+
+It uses Bundler's DSL within a `plugins` ruby block, which you would define within your Hemfile:
+
+```
+plugins do
+  source 'https://rubygems.org' 
+  gem 'hem-tasks-magento1', '~> 1.0'
+  gem 'hem-tasks-a-github-project', git: 'https://github.com/inviqa/hem-tasks-a-github-project', ref: '0.1.0'
+end
+```
+
+From that definition alone, it will install the defined gems, and require them whenever Hem is run within the project. A Hemfile.lock is introduced to pin the Gem versions, and to stop it checking for updates every time Hem is run.
+
+It's possible to define multiple `plugins` blocks, however as they can be only set up once, preceding blocks will need to be defined via e.g.:
+
+```
+plugins(false) do
+  gem "first-gem"
+end
+
+plugins do
+  gem "second-gem"
+end
 ```
 
 ### Utility
