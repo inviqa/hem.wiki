@@ -74,11 +74,11 @@ The above command will clone the cache for the `default` seed to the "hem-seed-d
 
 The seedinit.rb file is executed during the seed plant process after the seed and any submodules are exported but before placeholder replacements. This file allows seeds to implement custom logic. As an example, the magento seed uses this file to download the magento sample data as part of the seed plantation process.
 
-### Placeholder replacements
+### ERB templating
 
-When Hem plants a project seed, it builds a configuration hash that contains any parameters passed in as well as opinionated defaults for things like hostname, vm ip and S3 asset bucket name.
+When Hem plants a project seed, it searches for .erb templates, and translates them using Ruby ERB template engine. It has access to the `Hem.project_config` via the `config` variable
 
-The structure of this config is as follows:
+The structure of this config by default is as follows:
 
 <ul>
   <li>name</li>
@@ -95,9 +95,9 @@ The structure of this config is as follows:
   </li>
 </ul>
 
-Any of these values can be referenced in files as `{{variable_name}}`. For nested structures, a dot is used to separate, e.g. `{{seed.name}}`.
+Any of these values can be referenced in files as `<%= config.variable_name %>`. For nested structures, a dot is used to separate, e.g. `<%= config.seed.name %>`.
 
- The entire file tree is searched and replacements performed for these variables.
+ The entire file tree is searched for .erb files and are saved back with the .erb extension removed from the filename.
 
 # Starting, stopping and connecting to VMs with `hem vm`
 
