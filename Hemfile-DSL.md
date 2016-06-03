@@ -364,8 +364,8 @@ Full: tools/vagrant/Vagrantfile
 File: Vagrantfile
 ```
 
-#### run_command
-The `run_command` command allows you to easily execute commands using ssh within the container environment.
+#### run
+The `run` command allows you to easily execute commands using ssh within the container environment.
 
 If the container is a VM, it requires ssh to be present on the path of the host. All options valid for the `shell` method are valid here. In order to use it you must have a Hem project config file located at tools/hem/config.yaml and it must contain the "hostname" key with the hostname of the VM.
 
@@ -373,7 +373,7 @@ If the container is a VM, it requires ssh to be present on the path of the host.
 ```ruby
 namespace :test do
   task :test do
-    run_command "ls -l", :realtime => true, :indent => 2
+    run 'ls -l', realtime: true, indent: 2
   end
 end
 ```
@@ -391,7 +391,7 @@ The :auto_echo option dictates whether content piped in via << is automatically 
 ```ruby
 namespace :test do
   task :test do
-    run_command(create_mysql_command << "CREATE DATABASE test;")
-    run_command(create_mysql_command(:db => "test", :auto_echo => false) << zcat mysqldump.sql)
+    run(create_mysql_command << "CREATE DATABASE test;")
+    run(create_mysql_command(:db => "test", :auto_echo => false) << zcat mysqldump.sql)
   end
 end
