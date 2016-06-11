@@ -69,7 +69,7 @@ CLI related Hem augementations all assist with providing additional CLI related 
 ##### Example
 ```ruby
 namespace 'my-namespace' do
-  long_desc "This is a long description\n\nWeeeeeee!"
+  long_desc 'This is a long description\n\nWeeeeeee!'
   task 'my-task' do
     puts 'stuff'
   end
@@ -105,10 +105,12 @@ Global options:
 ```ruby
 namespace 'my-namespace' do
   option '-t', '--test', 'Do some test things'
-  option '-a=', '--arg=', 'Some arg'
-  task 'my-task' do |task|
+  option '-a=', '--optarg=', 'Some option argument'
+  argument 'argument', optional: true
+  task 'my-task' do |task, args|
     puts "Test: #{task.opts[:test].to_s}"
-    puts "Arg: #{task.opts[:arg]}"
+    puts "Opt Arg: #{task.opts[:optarg]}"
+    puts "Agument: #{args[:argument]}"
   end
 end
 ```
@@ -121,19 +123,23 @@ Help for these options appears as so:
 ```
 > hem my-namespace my-task --help
 
+Usage:
+  hem my-namespace my-task [options] [<argument>]
+
 ... SNIP ...
 
 Command options:
   -t, --test                   Do some test things
-  -a, --arg=ARG                Some arg
+  -a, --optarg=OPTARG          Some option argumen
 ```
 
 Invoking the command:
 
 ```
-> hem my-namespace my-task -t --arg=test
+> hem my-namespace my-task -t --optarg=test test2
 Test: true
-Arg: test
+Opt Arg: test
+Agument: test2
 ```
 
 #### hidden
@@ -169,16 +175,16 @@ The `replace` method is to be used to entirely replace an existing task. As with
 ```ruby
 namespace :ns do
   task :test do
-    puts "test"
+    puts 'test'
   end
 
   task :dependency do
-    puts "dependency"
+    puts 'dependency'
   end
 end
 
 replace 'ns:test' => [ 'ns:dependency' ] do
-  puts "Completely replaced test"
+  puts 'Completely replaced test'
 end
 ```
 
@@ -198,12 +204,12 @@ The `before` DSL method is implemented in the rake-hooks gem and is present to a
 ```ruby
 namespace :test do
   task :test do
-    puts "test"
+    puts 'test'
   end
 end
 
 before 'test:test' do
-  puts "before"
+  puts 'before'
 end
 ```
 
@@ -222,12 +228,12 @@ The `after` DSL method is implemented in the rake-hooks gem and is present to al
 ```ruby
 namespace :test do
   task :test do
-    puts "test"
+    puts 'test'
   end
 end
 
 after 'test:test' do
-  puts "after"
+  puts 'after'
 end
 ```
 
@@ -245,7 +251,7 @@ As of 1.1.0, Hem supports installing and including Hem plugins, which allow Hem 
 
 It uses Bundler's DSL within a `plugins` ruby block, which you would define within your Hemfile:
 
-```
+```ruby
 plugins do
   source 'https://rubygems.org' 
   gem 'hem-tasks-magento1', '~> 1.0'
@@ -257,13 +263,13 @@ From that definition alone, it will install the defined gems, and require them w
 
 It's possible to define multiple `plugins` blocks, however as they can be only set up once, preceding blocks will need to be defined via e.g.:
 
-```
+```ruby
 plugins(false) do
-  gem "first-gem"
+  gem 'first-gem'
 end
 
 plugins do
-  gem "second-gem"
+  gem 'second-gem'
 end
 ```
 
@@ -281,7 +287,7 @@ In the event of an error, `shell` will raise a `Hem::ExternalCommandError` excep
 ```ruby
 namespace :test do
   task :test do
-    puts shell "ls -l", :capture => true
+    puts shell 'ls -l', capture: true
   end
 end
 ```
@@ -292,7 +298,7 @@ The above command simply runs `ls -l` and returns the captured output.
 ```ruby
 namespace :test do
   task :test do
-    shell "ls -l && sleep 2 && ls -l", :realtime => true, :indent => 2
+    shell 'ls -l && sleep 2 && ls -l', realtime: true, indent: 2
   end
 end
 ```
@@ -303,7 +309,7 @@ The above will run `ls -l` twice with a 1 second sleep between to highlight the 
 ```ruby
 namespace :test do
   task :test do
-    shell "ls -l", :realtime => true, :indent => 2 do |line|
+    shell 'ls -l', realtime: true, indent: 2 do |line|
       next if line =~ /^d/
       line.reverse.strip
     end
@@ -318,7 +324,7 @@ The above example will run `ls -l`, filter out lines starting with 'd' (i.e. dir
 ```ruby
 namespace :test do
   task :test do
-    shell "ls -l /this/directory/probably/doesnt/exist"
+    shell 'ls -l /this/directory/probably/doesnt/exist'
   end
 end
 ```
@@ -346,7 +352,7 @@ The `locate` DSL method will automatically chdir to the directory containing the
 ```ruby
 namespace :test do
   task :test do
-    locate '*Vagrantfile' do |file, full_file|
+    locate 'Vagrantfile' do |file, full_file|
       puts "Pwd: #{Dir.pwd}"
       puts "Full: #{full_file}"
       puts "File: #{file}"
@@ -391,7 +397,7 @@ The :auto_echo option dictates whether content piped in via << is automatically 
 ```ruby
 namespace :test do
   task :test do
-    run(create_mysql_command << "CREATE DATABASE test;")
-    run(create_mysql_command(:db => "test", :auto_echo => false) << zcat mysqldump.sql)
+    run(create_mysql_command << 'CREATE DATABASE test;')
+    run(create_mysql_command(db: 'test', auto_echo: false) << zcat mysqldump.sql)
   end
 end
