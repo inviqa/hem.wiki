@@ -14,19 +14,19 @@ by:
 for `bash`, add the following to `~/.bash_profile`:
 
 ```
-if which hem > /dev/null; then eval "$(hem shell-init bash --skip-host-checks)"; fi
+if which hem > /dev/null; then eval "$(hem shell-init bash)"; fi
 ```
 
 for `zsh`, add the following to `~/.zshrc`:
 
 ```
-if which hem > /dev/null; then eval "$(hem shell-init zsh --skip-host-checks)"; fi
+if which hem > /dev/null; then eval "$(hem shell-init zsh)"; fi
 ```
 
 for `fish`, add the following to `~/.config/fish/config.fish`
 
 ```
-. (hem shell-init fish --skip-host-checks|psub)
+. (hem shell-init fish|psub)
 ```
 
 ### Using `hem exec ...`
