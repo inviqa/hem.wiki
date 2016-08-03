@@ -349,7 +349,7 @@ delay will be encountered when this happens.
 
 Completions are cached based on directory as each project may have a different set of tasks but the cache is not smart enough to use the same cache for different directories in the project (yet).
 
-# Configureing hem - `hem config` 
+# Configuring hem - `hem config` 
 
 Hem needs very little manual configuration but for what information is required this command exists.
 
