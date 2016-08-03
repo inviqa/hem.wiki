@@ -353,7 +353,7 @@ Completions are cached based on directory as each project may have a different s
 
 Hem needs very little manual configuration but for what information is required this command exists.
 
-At the moment only AWS credentials are configurable here. These are required to plant a magento seed or utilize project asset functionality. If you have the variables set in your ENV for the AWS cli client (AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_TOKEN) then Hem will try to use those if you don't have any specifically configured for Hem.
+At the moment only AWS credentials are configurable here. These are required to plant a magento seed or utilize project asset functionality. If you have the variables set in your ENV for the AWS cli client (AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY) then Hem will try to use those if you don't have any specifically configured for Hem.
 
 ```
 hem config
