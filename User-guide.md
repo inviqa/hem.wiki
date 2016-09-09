@@ -172,7 +172,7 @@ Please note that this command piping feature is experimental and may have buggy 
 ### MySQL
 Opens a MySQL CLI session on the VM:
 ```
-hem vm mysql
+hem mysql console
 ```
 
 You can also pipe SQL directly in to this command as if it were mysql:
