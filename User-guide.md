@@ -178,7 +178,7 @@ hem mysql console
 You can also pipe SQL directly in to this command as if it were mysql:
 
 ```
-echo "SHOW DATABASES" | hem vm mysql
+echo "SHOW DATABASES" | hem mysql console
 ```
 
 # Asset synchronisation using `hem assets`
